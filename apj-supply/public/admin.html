@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | APJ Supply</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="/">APJ <span>SUPPLY</span></a><nav><a href="/">View shop</a></nav></header>
+  <main>
+    <p class="error" id="error"></p>
+    <form class="panel" id="login">
+      <h2>Owner login</h2>
+      <label>Password <input type="password" id="password" required autocomplete="current-password"></label>
+      <button>Log in</button>
+    </form>
+    <div id="admin" hidden>
+      <form class="panel" id="item">
+        <h2 id="form-title">Add an item</h2>
+        <label>Photo <input type="file" id="photo" accept="image/*"></label>
+        <label>Name <input id="name" required maxlength="80"></label>
+        <label>Price (£) <input id="price" type="number" step="0.01" min="0.30" required></label>
+        <label>Old price (£), only if you really sold it at this price <input id="was" type="number" step="0.01"></label>
+        <label>Weight in grams <input id="grams" type="number" min="1" required></label>
+        <label>Sizes, separated by commas <input id="sizes" placeholder="S, M, L, XL"></label>
+        <label>Category <input id="category" placeholder="Jackets"></label>
+        <label>Description <textarea id="description" rows="3" maxlength="600"></textarea></label>
+        <label>Status
+          <select id="status">
+            <option value="available">Available</option>
+            <option value="soldout">Sold out</option>
+            <option value="unavailable">Unavailable</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="featured"> Show in Best sellers</label>
+        <button id="save">Save item</button> <button type="reset" class="light">Clear</button>
+      </form>
+      <div class="panel"><h2>Your items</h2><div id="items"></div></div>
+      <div class="panel"><h2>Orders</h2><button id="load-orders">Show paid orders</button><div id="orders"></div></div>
+      <form class="panel" id="settings">
+        <h2>Shop settings and delivery prices</h2>
+        <label>Banner text <input id="banner" maxlength="160"></label>
+        <label>Your name or business name <input id="business"></label>
+        <label>Business address <input id="address"></label>
+        <label>Contact email <input id="email" type="email"></label>
+        <label>Packaging weight in grams <input id="packaging" type="number" min="0"></label>
+        <p>Delivery prices: one line per weight limit, written as <code>grams = price</code>, for example <code>2000 = 3.75</code>.</p>
+        <div id="couriers"></div>
+        <button>Save settings</button> <span id="saved"></span>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

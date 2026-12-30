@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery, returns and contact | APJ Supply</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="/">APJ <span>SUPPLY</span></a><nav><a href="/">Shop</a></nav></header>
+  <main>
+    <div class="panel">
+      <h2>Delivery</h2>
+      <p>We deliver to UK addresses only. The delivery price depends on parcel weight and courier, and is shown before you pay. We aim to post orders within 3 working days.</p>
+      <h2>Returns and refunds</h2>
+      <p>You can cancel your order for any reason up to 14 days after it arrives. Tell us by email, then send the items back within 14 days of telling us. We refund the items and standard delivery within 14 days of getting them back (or proof you sent them). You pay the return postage unless the item is faulty or wrong. Your legal rights for faulty goods are not affected.</p>
+      <h2>Privacy</h2>
+      <p>We use your name, address and contact details to send and support your order. Payments are handled by Stripe, so we never see your card number. Our website host is Netlify, and couriers get the details needed to deliver. We keep order records as long as tax law requires. Email us to see, correct or delete your information.</p>
+      <h2>Contact</h2>
+      <p id="contact"></p>
+    </div>
+  </main>
+  <script type="module">
+    import { api, el } from "./common.js";
+    const { settings } = await api("shop");
+    document.getElementById("contact").append(...[settings.business, settings.address, settings.email]
+      .filter(Boolean).map((line) => el("div", {}, line)));
+  </script>
+</body>
+</html>

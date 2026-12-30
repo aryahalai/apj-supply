@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APJ Supply</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner" id="banner"></div>
+  <header>
+    <a class="logo" href="/">APJ <span>SUPPLY</span></a>
+    <nav><a href="#shop">Shop</a><a href="info.html">Delivery &amp; returns</a><a href="#basket">Basket (<span id="count">0</span>)</a></nav>
+  </header>
+  <main>
+    <section class="hero"><h1>APJ Supply</h1><p>Clothes delivered across the UK.</p></section>
+    <p class="error" id="error"></p>
+    <section id="featured" hidden><h2>Best sellers</h2><div class="grid" id="featured-grid"></div></section>
+    <section id="shop"><h2>Shop</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+    <section class="panel" id="basket">
+      <h2>Your basket</h2>
+      <div id="lines"></div>
+      <div id="delivery"></div>
+      <p><strong id="total"></strong></p>
+      <button id="pay" disabled>Pay securely</button>
+    </section>
+  </main>
+  <footer>APJ Supply · <a href="info.html">Delivery, returns, privacy and contact</a></footer>
+  <script type="module" src="shop.js"></script>
+</body>
+</html>
