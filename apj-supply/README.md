@@ -41,3 +41,4 @@ Check the order appears under **Orders**. Then finish Stripe's account checks, s
 
 ## Returns and privacy text
 `public/info.html` is a starting template. Read it and change anything that isn't true for you.
+:)
